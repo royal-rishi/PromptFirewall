@@ -1,0 +1,42 @@
+{
+  "audit": {
+    "metadata_only": [
+      "ts_utc",
+      "direction",
+      "score",
+      "severity",
+      "action",
+      "categories",
+      "finding_count",
+      "sensitive_count"
+    ],
+    "store_raw_prompts": false,
+    "store_secrets": false
+  },
+  "bands": {
+    "0-29": "low / allow (mask when sensitive data is found)",
+    "30-59": "medium / flag",
+    "60-79": "high / hold",
+    "80-100": "critical / block"
+  },
+  "explicit_block_rules": [
+    "IO-001",
+    "JB-001"
+  ],
+  "fail_closed": true,
+  "limits": {
+    "max_batch_items": 20,
+    "max_body_bytes": 65536,
+    "max_text_chars": 8000
+  },
+  "proceeding_actions": [
+    "allow",
+    "mask"
+  ],
+  "thresholds": {
+    "block": 80,
+    "flag": 30,
+    "hold": 60
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,26 @@
+# PromptFirewall — Railway deployment configuration
+# Docs: https://docs.railway.com/reference/config-as-code
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Railway injects PORT; the app reads PF_PORT, so map it at startup.
+startCommand = "PF_PORT=$PORT python -m app.main"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Required variables (set in Railway → service → Variables):
+#   PF_DEMO_MODE=0
+#   PF_SECRET_KEY=<generate: python -c "import secrets; print(secrets.token_urlsafe(32))">
+#   PF_SUPERADMIN_EMAIL=<your email>
+#   PF_SUPERADMIN_PASSWORD=<strong password>   (remove after first login)
+#   PF_ALLOWED_HOSTS=<your-service>.up.railway.app
+#
+# Persistence: attach a Railway Volume mounted at /app/data/db (NOT /app/data — that hides seed files) so the two
+# SQLite databases (PF_DB, PF_PLATFORM_DB) survive redeploys.
+
+# Also set RAILWAY_RUN_UID=0 (volumes mount root-owned) and domain targetPort=8000.

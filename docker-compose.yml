@@ -1,0 +1,28 @@
+# PromptFirewall local demo stack.
+# The port is bound to loopback only: the dashboard is a local tool,
+# not a public service. Remove the 127.0.0.1 prefix only behind a
+# real reverse proxy with authentication.
+services:
+  promptfirewall:
+    build: .
+    container_name: promptfirewall
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PF_HOST: "0.0.0.0"
+      PF_PORT: "8000"
+      PF_DB: "/app/data/promptfirewall.sqlite3"
+      PF_LOG_LEVEL: "INFO"
+    volumes:
+      - pf-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  pf-data:

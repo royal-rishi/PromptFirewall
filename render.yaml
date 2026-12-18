@@ -1,0 +1,40 @@
+# Render deployment blueprint for PromptFirewall v4.0.0.
+# PREPARED CONFIGURATION ONLY — nothing is deployed until the owner
+# approves and connects a Render account + Supabase project.
+# See docs/deployment.md for the full checklist.
+
+services:
+  - type: web
+    name: promptfirewall-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m alembic upgrade head && python -m app.main
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: PF_HOST
+        value: 0.0.0.0
+      - key: PF_PORT
+        value: "10000"
+      - key: PF_DEMO_MODE
+        value: "0"
+      - key: PF_SECRET_KEY
+        generateValue: true
+      - key: PF_ALLOWED_HOSTS
+        value: promptfirewall-api.onrender.com
+      - key: DATABASE_URL
+        sync: false # Supabase Postgres connection string (secret)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false # server-side only
+      - key: PF_SUPERADMIN_EMAIL
+        sync: false
+      - key: PF_SUPERADMIN_PASSWORD
+        sync: false
+      - key: PF_GATEWAY_ENABLED
+        value: "0"
