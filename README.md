@@ -12,7 +12,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Local First](https://img.shields.io/badge/local--first-no%20external%20LLM-orange)
 
-**Live demo:** https://promptfirewall.up.railway.app — deployed on Railway, health-checked at `/api/health`.
+**Live demo:** https://promptfirewall.rishibuilds.cv — deployed on Railway (custom domain), health-checked at `/api/health`. Mirror: https://promptfirewall.up.railway.app
 
 **v4.1.0** — landing page first for visitors (animated hero + live scan demo), dashboard after sign-in, guided first-run onboarding for new organizations.
 
