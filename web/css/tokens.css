@@ -1,0 +1,126 @@
+/* PromptFirewall v3.0.0 — Cyber Liquid Glass design tokens.
+   Single source of truth for colour, type, spacing, radius, motion.
+   Dark is the default brand theme; light is warm-white with dark slate
+   text. `data-theme` on <html> selects dark/light; "system" is
+   resolved by JS to the OS preference before paint. */
+
+:root {
+  --pf-mint: #49e5c2;
+  --pf-blue: #5687ff;
+  --pf-violet: #8b7cf6;
+
+  --pf-allow: #49e5c2;
+  --pf-mask: #5687ff;
+  --pf-flag: #f5b942;
+  --pf-hold: #fb9365;
+  --pf-block: #ff647c;
+  --pf-ai: #8b7cf6;
+
+  --pf-bg: #080c14;
+  --pf-bg-grad: radial-gradient(1100px 520px at 85% -10%, rgba(86, 135, 255, 0.10), transparent 60%),
+    radial-gradient(900px 480px at -10% 0%, rgba(73, 229, 194, 0.07), transparent 55%), #080c14;
+  --pf-surface: #111b29;
+  --pf-surface-2: #16233a;
+  --pf-elevated: #192638;
+  --pf-inset: #0b1220;
+  --pf-border: #263344;
+  --pf-border-soft: rgba(38, 51, 68, 0.65);
+  --pf-glass: rgba(17, 27, 41, 0.72);
+  --pf-glass-strong: rgba(19, 30, 46, 0.88);
+  --pf-glass-border: rgba(120, 160, 220, 0.18);
+  --pf-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --pf-text: #f4f7fc;
+  --pf-text-2: #a1afc2;
+  --pf-muted: #8293a8;
+  --pf-on-accent: #06231c;
+
+  --pf-accent: #49e5c2;
+  --pf-accent-2: #5687ff;
+  --pf-accent-soft: rgba(73, 229, 194, 0.12);
+  --pf-accent-2-soft: rgba(86, 135, 255, 0.14);
+  --pf-danger-soft: rgba(255, 100, 124, 0.12);
+  --pf-warn-soft: rgba(245, 185, 66, 0.12);
+  --pf-focus: #49e5c2;
+
+  --pf-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.22);
+  --pf-shadow-2: 0 8px 30px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --pf-shadow-glass: 0 12px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --pf-font-brand: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pf-font-ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pf-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --pf-fs-hero: clamp(30px, 3.4vw, 40px);
+  --pf-fs-page: clamp(25px, 2.6vw, 30px);
+  --pf-fs-section: 19px;
+  --pf-fs-card: 15px;
+  --pf-fs-body: 14px;
+  --pf-fs-small: 13px;
+  --pf-fs-meta: 11.5px;
+  --pf-fs-metric: clamp(28px, 3vw, 36px);
+
+  --pf-r-card: 16px;
+  --pf-r-modal: 22px;
+  --pf-r-btn: 10px;
+  --pf-r-chip: 999px;
+  --pf-sp-1: 4px;
+  --pf-sp-2: 8px;
+  --pf-sp-3: 12px;
+  --pf-sp-4: 16px;
+  --pf-sp-5: 24px;
+  --pf-sp-6: 32px;
+  --pf-sp-7: 48px;
+  --pf-motion: 200ms;
+  --pf-motion-slow: 300ms;
+  --pf-ease: cubic-bezier(0.22, 0.9, 0.28, 1);
+  --pf-blur: 18px;
+
+  --pf-sidebar-w: 240px;
+  --pf-sidebar-collapsed: 72px;
+  --pf-topbar-h: 64px;
+}
+
+[data-theme="light"] {
+  --pf-allow: #0a7a5f;
+  --pf-mask: #2f5fd0;
+  --pf-flag: #9a6503;
+  --pf-hold: #a8441a;
+  --pf-block: #cf2440;
+  --pf-ai: #6a54d8;
+
+  --pf-bg: #fafaf8;
+  --pf-bg-grad: radial-gradient(1100px 520px at 85% -10%, rgba(86, 135, 255, 0.10), transparent 60%),
+    radial-gradient(900px 480px at -10% 0%, rgba(73, 229, 194, 0.10), transparent 55%), #fafaf8;
+  --pf-surface: #ffffff;
+  --pf-surface-2: #f4f6f9;
+  --pf-elevated: #ffffff;
+  --pf-inset: #eef1f5;
+  --pf-border: #dde3ec;
+  --pf-border-soft: rgba(221, 227, 236, 0.8);
+  --pf-glass: rgba(255, 255, 255, 0.78);
+  --pf-glass-strong: rgba(255, 255, 255, 0.92);
+  --pf-glass-border: rgba(90, 120, 170, 0.22);
+  --pf-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  --pf-text: #16233a;
+  --pf-text-2: #43536b;
+  --pf-muted: #5f7089;
+  --pf-on-accent: #ffffff;
+
+  --pf-accent: #0a7a5f;
+  --pf-accent-2: #2f5fd0;
+  --pf-accent-soft: rgba(10, 122, 95, 0.10);
+  --pf-accent-2-soft: rgba(47, 95, 208, 0.10);
+  --pf-danger-soft: rgba(207, 36, 64, 0.08);
+  --pf-warn-soft: rgba(154, 101, 3, 0.10);
+  --pf-focus: #2f5fd0;
+
+  --pf-shadow-1: 0 1px 2px rgba(22, 35, 58, 0.06), 0 4px 14px rgba(22, 35, 58, 0.06);
+  --pf-shadow-2: 0 10px 32px rgba(22, 35, 58, 0.12), 0 2px 8px rgba(22, 35, 58, 0.08);
+  --pf-shadow-glass: 0 14px 42px rgba(22, 35, 58, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --pf-motion: 1ms; --pf-motion-slow: 1ms; }
+}
+[data-motion="reduced"] { --pf-motion: 1ms; --pf-motion-slow: 1ms; }

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="PromptFirewall — Security for the AI era. Intelligent security infrastructure for AI applications.">
+  <title>PromptFirewall — Security for the AI era</title>
+  <link rel="icon" type="image/svg+xml" href="/web/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/web/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/web/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/web/fonts/fonts.css">
+  <link rel="stylesheet" href="/web/css/tokens.css">
+  <link rel="stylesheet" href="/web/css/layout.css">
+  <link rel="stylesheet" href="/web/css/components.css">
+  <link rel="stylesheet" href="/web/css/views.css">
+  <script src="/web/js/theme-init.js"></script>
+  <script type="module" src="/web/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="shell" id="shell">
+    <button class="nav-backdrop" id="nav-backdrop" hidden aria-label="Close navigation"></button>
+
+    <aside class="sidebar" id="sidebar" aria-label="Primary">
+      <a class="brand" href="#/welcome" aria-label="PromptFirewall home">
+        <span class="brand-mark"><img src="/web/assets/logo-icon.svg" alt="" width="38" height="38"></span>
+        <span class="brand-text">
+          <span class="brand-name">Prompt<span class="brand-accent">Firewall</span></span><br>
+          <span class="brand-tag">Security for the AI era</span>
+        </span>
+      </a>
+
+      <div class="org-switcher-wrap" id="org-switcher-wrap"></div>
+
+      <nav aria-label="Workspace">
+        <div class="nav-group-label">Workspace</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/overview" data-route="overview"><span data-icon="overview"></span><span class="nav-label">Overview</span></a>
+          <a class="nav-link" href="#/applications" data-route="applications"><span data-icon="apps"></span><span class="nav-label">Applications</span></a>
+          <a class="nav-link" href="#/playground" data-route="playground"><span data-icon="playground"></span><span class="nav-label">Security Playground</span></a>
+          <a class="nav-link" href="#/demo-lab" data-route="demo-lab"><span data-icon="demo"></span><span class="nav-label">Demo Lab</span></a>
+        </div>
+      </nav>
+
+      <nav aria-label="Security">
+        <div class="nav-group-label">Security</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/threat-logs" data-route="threat-logs"><span data-icon="logs"></span><span class="nav-label">Threat Logs</span></a>
+          <a class="nav-link" href="#/analytics" data-route="analytics"><span data-icon="chart"></span><span class="nav-label">Threat Analytics</span></a>
+          <a class="nav-link" href="#/policies" data-route="policies"><span data-icon="policies"></span><span class="nav-label">Security Policies</span></a>
+          <a class="nav-link" href="#/policy-studio" data-route="policy-studio"><span data-icon="sliders"></span><span class="nav-label">Policy Studio</span></a>
+        </div>
+      </nav>
+
+      <nav aria-label="Developer">
+        <div class="nav-group-label">Developer</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/api-keys" data-route="api-keys"><span data-icon="key"></span><span class="nav-label">API Keys</span></a>
+          <a class="nav-link" href="#/api" data-route="api"><span data-icon="api"></span><span class="nav-label">API Integration</span></a>
+          <a class="nav-link" href="#/usage" data-route="usage"><span data-icon="gauge"></span><span class="nav-label">API Usage</span></a>
+        </div>
+      </nav>
+
+      <nav aria-label="Organization">
+        <div class="nav-group-label">Organization</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/team" data-route="team"><span data-icon="users"></span><span class="nav-label">Team Members</span></a>
+          <a class="nav-link" href="#/organization" data-route="organization"><span data-icon="building"></span><span class="nav-label">Organization Settings</span></a>
+          <a class="nav-link" href="#/plans" data-route="plans"><span data-icon="layers"></span><span class="nav-label">Plans &amp; Limits</span></a>
+        </div>
+      </nav>
+
+      <nav aria-label="Platform">
+        <div class="nav-group-label">Platform</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/welcome" data-route="welcome"><span data-icon="globe"></span><span class="nav-label">Product Site</span></a>
+          <a class="nav-link" href="#/admin" data-route="admin"><span data-icon="crown"></span><span class="nav-label">Super Admin</span></a>
+        </div>
+      </nav>
+
+      <nav aria-label="System">
+        <div class="nav-group-label">System</div>
+        <div class="nav-list">
+          <a class="nav-link" href="#/profile" data-route="profile"><span data-icon="user"></span><span class="nav-label">Profile</span></a>
+          <a class="nav-link" href="#/settings" data-route="settings"><span data-icon="settings"></span><span class="nav-label">Settings</span></a>
+          <a class="nav-link" href="#/about" data-route="about"><span data-icon="about"></span><span class="nav-label">About</span></a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="collapse-btn" id="sidebar-collapse" type="button" aria-expanded="true">
+          <span data-icon="collapse"></span><span class="collapse-label">Collapse sidebar</span>
+        </button>
+        <div class="status-line">
+          <span class="status-dot" id="local-status-dot" aria-hidden="true"></span>
+          <span class="status-text" id="local-status-text">Checking local engine…</span>
+        </div>
+        <span class="status-text" id="sidebar-org-text">Local demo mode</span>
+        <span class="status-text">AI Security Platform · v4.1.0</span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span data-icon="menu"></span></button>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <span class="crumb-group" id="breadcrumb-group">Workspace</span>
+          <span aria-hidden="true">/</span>
+          <strong id="breadcrumb-current">Security overview</strong>
+        </nav>
+        <div class="topbar-spacer"></div>
+        <button class="search-trigger" id="palette-open" type="button" aria-haspopup="dialog">
+          <span data-icon="search"></span><span class="search-label">Search actions, rules, logs…</span><kbd>Ctrl K</kbd>
+        </button>
+        <span class="engine-pill" id="engine-pill" role="status">
+          <span class="status-dot" id="engine-dot" aria-hidden="true"></span>
+          <span id="engine-pill-text">Engine: checking…</span>
+        </span>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-pref="dark" aria-pressed="true"><span data-icon="moon"></span><span>Dark</span></button>
+          <button type="button" data-theme-pref="light" aria-pressed="false"><span data-icon="sun"></span><span>Light</span></button>
+          <button type="button" data-theme-pref="system" aria-pressed="false"><span data-icon="monitor"></span><span>System</span></button>
+        </div>
+        <button class="icon-btn" id="help-link" type="button" aria-label="Help and demo walkthrough"><span data-icon="book"></span></button>
+        <div class="user-chip" id="user-chip" aria-label="Account"></div>
+      </header>
+
+      <div class="error-banner" id="error-banner" hidden role="alert">
+        <span data-icon="alert"></span>
+        <p id="error-banner-text">The local API is unreachable.</p>
+        <button class="btn btn-secondary btn-sm" id="error-banner-retry" type="button">Retry</button>
+      </div>
+
+      <main class="workspace" id="main" tabindex="-1">
+        <h1 class="sr-only" id="page-title">Security overview</h1>
+
+        <section class="view" data-view="overview" aria-labelledby="overview-title">
+          <div id="ov-root"></div>
+        </section>
+
+        <section class="view" data-view="playground" aria-labelledby="pg-title" hidden>
+          <div id="pg-root"></div>
+        </section>
+
+        <section class="view" data-view="demo-lab" aria-labelledby="demo-title" hidden>
+          <div id="demo-root"></div>
+        </section>
+
+        <section class="view" data-view="threat-logs" aria-labelledby="logs-title" hidden>
+          <div id="logs-root"></div>
+        </section>
+
+        <section class="view" data-view="policies" aria-labelledby="pol-title" hidden>
+          <div id="pol-root"></div>
+        </section>
+
+        <section class="view" data-view="api" aria-labelledby="api-title" hidden>
+          <div id="api-root"></div>
+        </section>
+
+        <section class="view" data-view="settings" aria-labelledby="settings-title" hidden>
+          <div id="settings-root"></div>
+        </section>
+
+        <section class="view" data-view="about" aria-labelledby="about-title" hidden>
+          <div id="about-root"></div>
+        </section>
+
+        <section class="view" data-view="evaluation" aria-labelledby="eval-title" hidden>
+          <div id="eval-root"></div>
+        </section>
+
+        <section class="view" data-view="welcome" aria-labelledby="welcome-title" hidden>
+          <div id="welcome-root"></div>
+        </section>
+
+        <section class="view" data-view="login" aria-labelledby="login-title" hidden>
+          <div id="login-root"></div>
+        </section>
+
+        <section class="view" data-view="register" aria-labelledby="register-title" hidden>
+          <div id="register-root"></div>
+        </section>
+
+        <section class="view" data-view="forgot" aria-labelledby="forgot-title" hidden>
+          <div id="forgot-root"></div>
+        </section>
+
+        <section class="view" data-view="onboarding" aria-labelledby="onboarding-title" hidden>
+          <div id="onboarding-root"></div>
+        </section>
+
+        <section class="view" data-view="applications" aria-labelledby="apps-title" hidden>
+          <div id="apps-root"></div>
+        </section>
+
+        <section class="view" data-view="analytics" aria-labelledby="analytics-title" hidden>
+          <div id="analytics-root"></div>
+        </section>
+
+        <section class="view" data-view="policy-studio" aria-labelledby="studio-title" hidden>
+          <div id="studio-root"></div>
+        </section>
+
+        <section class="view" data-view="api-keys" aria-labelledby="keys-title" hidden>
+          <div id="keys-root"></div>
+        </section>
+
+        <section class="view" data-view="usage" aria-labelledby="usage-title" hidden>
+          <div id="usage-root"></div>
+        </section>
+
+        <section class="view" data-view="team" aria-labelledby="team-title" hidden>
+          <div id="team-root"></div>
+        </section>
+
+        <section class="view" data-view="organization" aria-labelledby="org-title" hidden>
+          <div id="org-root"></div>
+        </section>
+
+        <section class="view" data-view="plans" aria-labelledby="plans-title" hidden>
+          <div id="plans-root"></div>
+        </section>
+
+        <section class="view" data-view="admin" aria-labelledby="admin-title" hidden>
+          <div id="admin-root"></div>
+        </section>
+
+        <section class="view" data-view="profile" aria-labelledby="profile-title" hidden>
+          <div id="profile-root"></div>
+        </section>
+
+        <section class="view" data-view="privacy" aria-labelledby="privacy-title" hidden>
+          <div id="privacy-root"></div>
+        </section>
+
+        <section class="view" data-view="terms" aria-labelledby="terms-title" hidden>
+          <div id="terms-root"></div>
+        </section>
+
+        <section class="view" data-view="acceptable-use" aria-labelledby="aup-title" hidden>
+          <div id="aup-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="overlay" id="drawer-overlay" hidden></div>
+  <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Details</h2>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close details"><span data-icon="x"></span></button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="palette-overlay" id="palette-overlay" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-search">
+        <span data-icon="search"></span>
+        <input id="palette-input" type="text" placeholder="Search actions, rules, threat categories…" aria-label="Search actions, rules and threat categories" autocomplete="off">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="palette-list" id="palette-list" role="listbox" aria-label="Actions"></div>
+      <div class="palette-foot"><span>↑↓ Navigate</span><span>Enter Run</span><span>Esc Close</span></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="help-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">Help &amp; demo walkthrough</h2>
+      <p>PromptFirewall is a local-first security gateway for AI applications. It scans prompts and AI responses for injection attacks and sensitive data, then allows, masks, flags, holds or blocks them — with an explanation for every decision.</p>
+      <h3>Two-minute demo</h3>
+      <ol>
+        <li>Overview → <strong>Try a synthetic attack sample</strong> → Analyze. Watch the pipeline block it.</li>
+        <li>Playground → pick the credential sample → Analyze. Sensitive data is masked, never stored.</li>
+        <li>Demo Lab → run a blocked scenario. The request visibly stops at the firewall.</li>
+        <li>Threat Logs → open an event. Only safe metadata is kept.</li>
+        <li>Evaluation → measured precision/recall on the synthetic dataset, stated honestly.</li>
+      </ol>
+      <p class="muted small">All data is synthetic. No real LLM is contacted. Scores are heuristics, not probabilities. Full script: <span class="mono">docs/DEMO_SCRIPT.md</span>.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="help-open-playground" type="button">Open Security Playground</button>
+        <button class="btn btn-secondary" id="help-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>

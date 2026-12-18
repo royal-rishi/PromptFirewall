@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#080C14"/>
+  <rect x="60" y="60" width="1080" height="510" rx="28" fill="#111B29" stroke="#263344"/>
+  <g transform="translate(110,150) scale(2.6)">
+    <path d="M32 4 L54 12 V30 C54 46 45 56 32 62 C19 56 10 46 10 30 V12 Z" fill="none" stroke="#49E5C2" stroke-width="3"/>
+    <path d="M25 24 L18 32 L25 40" fill="none" stroke="#49E5C2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M39 24 L46 32 L39 40" fill="none" stroke="#5687FF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 22 V42" stroke="#F4F7FC" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="300" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#F4F7FC">Prompt<tspan fill="#49E5C2">Firewall</tspan></text>
+  <text x="322" y="360" font-family="Inter, Arial, sans-serif" font-size="30" fill="#A1AFC2">Security for the AI era.</text>
+  <text x="322" y="412" font-family="Inter, Arial, sans-serif" font-size="24" fill="#8293A8">Your AI. Protected.</text>
+</svg>
